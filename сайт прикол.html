@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Крутой прикол для друга!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px;
+            transition: transform 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .warning {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .password-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Крутой игровой мод 🎮</h1>
+        <p>Скачай улучшенную графику для твоей игры!</p>
+        <p><small>(Только для Windows, 100% безопасно)</small></p>
+        
+        <div class="password-box">
+            <h3>🔒 Архив защищен паролем</h3>
+            <p>Пароль для распаковки: <strong>gaming123</strong></p>
+            <p><small>Это защита от случайного запуска</small></p>
+        </div>
+        
+        <div class="warning">
+            ⚠️ <strong>Антивирус может ругаться!</strong><br>
+            Это потому что файл содержит установщик.<br>
+            Добавьте в исключения или отключите на время установки.
+        </div>
+        
+        <!-- Ссылка на скачивание -->
+        <button onclick="downloadFile()">⬇️ Скачать мод (15 MB)</button>
+        
+        <div id="countdown" style="margin: 20px; font-size: 24px;"></div>
+        
+        <div style="margin-top: 30px; font-size: 12px; opacity: 0.7;">
+            <p>После скачивания:</p>
+            <ol style="text-align: left; display: inline-block;">
+                <li>Распакуйте архив с паролем</li>
+                <li>Запустите install.bat</li>
+                <li>Наслаждайтесь улучшенной графикой!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Фейковый счетчик перед скачиванием
+        function downloadFile() {
+            let count = 3;
+            const countdown = document.getElementById('countdown');
+            countdown.innerHTML = `Скачивание начнется через ${count}...`;
+            
+            const interval = setInterval(() => {
+                count--;
+                countdown.innerHTML = `Скачивание начнется через ${count}...`;
+                
+                if (count <= 0) {
+                    clearInterval(interval);
+                    // Создаем ссылку для скачивания
+                    const link = document.createElement('a');
+                    link.href = 'gaming_mod.zip'; // Имя вашего архива
+                    link.download = 'gaming_mod.zip';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    countdown.innerHTML = "✅ Скачивание началось!";
+                    setTimeout(() => {
+                        countdown.innerHTML = "Проверь папку 'Загрузки'!";
+                    }, 2000);
+                }
+            }, 1000);
+        }
+        
+        // Фейковые уведомления о других "скачавших"
+        setInterval(() => {
+            const users = ['Игрок123', 'ProGamer', 'NoobSlayer', 'XxX_Player_XxX'];
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 10px;
+                right: 10px;
+                background: rgba(0,0,0,0.8);
+                color: white;
+                padding: 10px;
+                border-radius: 5px;
+                font-size: 12px;
+                z-index: 1000;
+            `;
+            notification.innerHTML = `👤 ${randomUser} только что скачал мод!`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }, 15000);
+    </script>
+</body>
+</html>
